@@ -225,9 +225,9 @@ interface – this document included – come from one set of design tokens.
 plektaro does not build what kernoid, another falkOSS project, already has:
 
 - **Spaces and the relay** – end-to-end encrypted sharing of events between devices, through a relay that sees
-  nothing (kernoid RFCs 0010 and 0012).
+  nothing (kernoid KPRs 0010 and 0012).
 - **Hybrid keys and signed events** – the keys of a device, and events signed on their own, verifiable in plain text
-  outside a space; plus checkpoints and signed heads (kernoid RFC 0013, accepted on 2026-12-19 for plektaro's needs
+  outside a space; plus checkpoints and signed heads (kernoid KPR-0013, accepted on 2026-12-19 for plektaro's needs
   and generic for other programs).
 - **Logging in** – accounts through kernoid's OpenID Connect provider.
 
