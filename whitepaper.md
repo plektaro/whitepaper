@@ -213,9 +213,9 @@ for now. Whether Git's protocols are built on gitoxide or on code from Tangled (
   description, which is itself generated from the code.
 - **Terminal interface** – ratatui, with keyboard and mouse.
 - **Apps** – Flutter, for the desktop and phones, in a repository of their own under MIT.
-- **SDK** – the Rust crate `plektaro-sdk` with a C interface (`plektaro-ffi`) for Flutter and other hosts and a
-  WebAssembly build (`plektaro-wasm`) for the web: signing, verifying and syncing events on a device. Under MIT, so
-  that other forges and CI systems can check plektaro's rules too.
+- **SDK** – the Rust crate `plektaro-core` and its WebAssembly build (`plektaro-wasm`) for the web: signing,
+  verifying and syncing events on a device. A C interface for Flutter and other hosts comes with the apps. Under MIT,
+  so that other forges and CI systems can check plektaro's rules too.
 
 All interfaces work through one layer of the core; none has functions of its own. Colours, spacing and type of every
 interface – this document included – come from one set of design tokens.
@@ -273,7 +273,7 @@ What it does not protect against:
 | What | Licence |
 |---|---|
 | plektaro (server, web app, terminal interface) | AGPL-3.0-or-later |
-| SDK (`plektaro-sdk`, `-ffi`, `-wasm`) and the apps | MIT |
+| SDK (`plektaro-core`, `-wasm`) and the apps | MIT |
 | whitepaper, RFCs, documentation | CC BY 4.0 |
 | brand artwork | CC BY-ND 4.0 |
 | name and logo | trademark of falkOSS (**OPEN**: search and registration) |
