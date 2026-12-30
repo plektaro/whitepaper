@@ -70,18 +70,21 @@ complete. No copy needs the permission of another, and no company can take the h
 Git solved the problem that had hurt: it keeps the *memory* of a work and lets people try things on the side and bring them
 back together. It left out what did not hurt at the time, namely how people agree. For that they had mailing lists.
 
-Then came the forges, web sites on which people work on a project together: Google Code in 2006, GitHub in 2008 [8, 9]. They
-made working together so easy that millions of people who would never have written to a mailing list took part. It was a
-real gift. Around the distributed memory they placed what Git lacked – proposals, reviews, permissions, approvals – and kept
-it where web sites keep things, in their own database.
+Then came the forges, web sites on which people work on a project together. SourceForge had begun in 1999, before Git
+existed [8]; Google Code followed in 2006, GitHub in 2008 [9, 10]. They made working together so easy that millions of
+people who would never have written to a mailing list took part. It was a real gift. Around the distributed memory
+they placed what Git lacked – proposals, reviews, permissions, approvals – and kept it where web sites keep things, in
+their own database.
 
 So a system that had been built to need no centre got one again. What this means shows when something happens to the centre:
 
 - **It closes.** Google Code shut down in January 2016. Google announced it ten months ahead and offered tools for moving,
-  mostly to GitHub [8].
-- **It changes hands.** Microsoft bought GitHub in 2018 [9]. For most projects little changed. None of them was asked.
-- **It has to obey.** In July 2019, GitHub restricted accounts in Iran, Syria and Crimea because of American sanctions. The
-  people there lost access to their private projects [10].
+  mostly to GitHub [9].
+- **It changes hands.** Microsoft bought GitHub in 2018 [10]. For most projects little changed. None of them was asked.
+- **It has to obey.** In July 2019, GitHub restricted accounts in Iran, Syria and Crimea because of American
+  sanctions. The people there lost access to their private projects [11]. For Iran this ended in January 2021, when
+  GitHub had obtained a licence from the American government [12]. Both times, the decision was made far away from
+  those it concerned.
 
 None of these cases needed bad will. It is simply what happens when the shared memory of the world's software has a
 landlord.
@@ -90,28 +93,28 @@ landlord.
 
 **GitHub and GitLab** have shown what working together can feel like, and much of what people expect of a forge was worked
 out there. They also have good answers for organisations: protected branches, required reviews, environments with approvers.
-GitHub can attach signed statements to finished programs that say from which source and by which process they were built [11].
+GitHub can attach signed statements to finished programs that say from which source and by which process they were built [13].
 What stays is the question of trust. The rules are settings of the platform, and by default GitHub lets administrators
 bypass the protection of an environment [5]. That can be switched off, but someone outside does not see it in the work.
 
 **Forgejo and Gitea** are free software that anybody can run. Whoever wants to be independent of a large platform is well
-served by them, and Forgejo can require approvals before something is merged [12]. An approval before something goes live is
-missing: Gitea ignores the setting [13], and in Forgejo the design was still being discussed in the autumn of 2026 [14]. And one's own server
+served by them, and Forgejo can require approvals before something is merged [14]. An approval before something goes live is
+missing: Gitea ignores the setting [15], and in Forgejo the design was still being discussed in the autumn of 2026 [16]. And one's own server
 has the same construction as the large one. The agreements are in its database, only the landlord is somebody else.
 
 **Fossil** took another way. It builds bug tracking, a wiki and a forum into the version control system itself, all
-in one small program [15]. It is a world of its own beside Git, where most projects are today.
+in one small program [17]. It is a world of its own beside Git, where most projects are today.
 
 **Radicle** does without a central server. Issues, discussions and reviews are signed and kept in Git itself, and copied
-from one participant to the next [16]. That is close to plektaro in spirit. Its subject is collaboration without a centre;
+from one participant to the next [18]. That is close to plektaro in spirit. Its subject is collaboration without a centre;
 an organisation that wants a server to *refuse* what breaks its rules is looking for something else.
 
 **Tangled** connects many servers with one identity. Its issues and proposals are records signed by their authors, and
-projects can live on one's own machine [17]. It shows how lively a network of forges can be.
+projects can live on one's own machine [19]. It shows how lively a network of forges can be.
 
 **gittuf** is the closest relative. It keeps the rules and a signed log of all changes in the repository, so that the forge
-is no longer a single point of trust, and anybody can check whether the rules were kept [18]. plektaro takes several ideas
-from it. gittuf is made to be added to an existing forge and limits itself to rules for who may write [18]. Approvals
+is no longer a single point of trust, and anybody can check whether the rules were kept [20]. plektaro takes several ideas
+from it. gittuf is made to be added to an existing forge and limits itself to rules for who may write [20]. Approvals
 for putting something into operation are outside it, and so is the place where people read, discuss and decide.
 
 Each of them holds a piece of the answer. What is missing is a place to work together that is as pleasant as the large
@@ -162,7 +165,7 @@ make sure that one person alone is not enough where two were agreed.
 ### What should not last
 
 Keeping everything has a price. Notes and discussions name people, and sometimes they say more about somebody than
-they should. European law gives people the right, in certain cases, to have data about them erased [19]. plektaro
+they should. European law gives people the right, in certain cases, to have data about them erased [21]. plektaro
 wants to make that possible without breaking the proof: what a note says can be taken away, while it stays visible
 that there was one and that it was removed on purpose. And an approval should carry no more about a person than the
 check needs.
@@ -222,7 +225,7 @@ plekti   (Esperanto: to braid)
 → plektaro – a braid
 ```
 
-*plektaro* is Esperanto: *plekti*, to braid – to join several strands by crossing them again and again [20] – and the suffix *-aro*, which makes one whole out of many, as *arbo* (tree) becomes *arbaro* (forest) [20]. Together they make a braid: the history of a work, where lines part and come back together. Said plek-TA-ro; on the command line the short alias is `plk`.
+*plektaro* is Esperanto: *plekti*, to braid – to join several strands by crossing them again and again [22] – and the suffix *-aro*, which makes one whole out of many, as *arbo* (tree) becomes *arbaro* (forest) [22]. Together they make a braid: the history of a work, where lines part and come back together. Said plek-TA-ro; on the command line the short alias is `plk`.
 
 ## Sources
 
@@ -247,37 +250,42 @@ Web pages retrieved on 2026-12-30.
 [7] Scott Chacon and Ben Straub, *Pro Git*, "A Short History of Git".
 <https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git>
 
-[8] Google Open Source Blog, *Bidding farewell to Google Code*, March 2015.
+[8] Wikipedia, *SourceForge*. <https://en.wikipedia.org/wiki/SourceForge>
+
+[9] Google Open Source Blog, *Bidding farewell to Google Code*, March 2015.
 <https://opensource.googleblog.com/2015/03/farewell-to-google-code.html>
 
-[9] Wikipedia, *GitHub*. <https://en.wikipedia.org/wiki/GitHub>
+[10] Wikipedia, *GitHub*. <https://en.wikipedia.org/wiki/GitHub>
 
-[10] TechCrunch on GitHub's restrictions, 29 July 2019.
+[11] TechCrunch on GitHub's restrictions, 29 July 2019.
 <https://techcrunch.com/2019/07/29/github-ban-sanctioned-countries/>
 
-[11] GitHub Docs, *Artifact attestations*.
+[12] GitHub Blog, *Advancing developer freedom: GitHub is fully available in Iran*, 5 January 2021.
+<https://github.blog/news-insights/policy-news-and-insights/advancing-developer-freedom-github-is-fully-available-in-iran/>
+
+[13] GitHub Docs, *Artifact attestations*.
 <https://docs.github.com/en/actions/concepts/security/artifact-attestations>
 
-[12] Forgejo documentation, branch and tag protection. <https://forgejo.org/docs/latest/user/protection/>
+[14] Forgejo documentation, branch and tag protection. <https://forgejo.org/docs/latest/user/protection/>
 
-[13] Gitea documentation, *Compared to GitHub Actions*. <https://docs.gitea.com/usage/actions/comparison>
+[15] Gitea documentation, *Compared to GitHub Actions*. <https://docs.gitea.com/usage/actions/comparison>
 
-[14] Forgejo, discussion 440 on environments.
+[16] Forgejo, discussion 440 on environments.
 <https://codeberg.org/forgejo/discussions/issues/440>
 
-[15] Fossil, documentation, start page. <https://fossil-scm.org/home/doc/trunk/www/index.wiki>
+[17] Fossil, documentation, start page. <https://fossil-scm.org/home/doc/trunk/www/index.wiki>
 
-[16] Radicle. <https://radicle.dev>
+[18] Radicle. <https://radicle.dev>
 
-[17] Tangled. <https://tangled.org>
+[19] Tangled. <https://tangled.org>
 
-[18] gittuf, <https://gittuf.dev>, and its design document,
+[20] gittuf, <https://gittuf.dev>, and its design document,
 <https://github.com/gittuf/gittuf/blob/main/docs/design-document.md>
 
-[19] Regulation (EU) 2016/679 (General Data Protection Regulation), Article 17.
+[21] Regulation (EU) 2016/679 (General Data Protection Regulation), Article 17.
 <https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng>
 
-[20] Reta Vortaro, articles *plekt/i*, <https://www.reta-vortaro.de/revo/art/plekt.html>, and *-ar*, <https://www.reta-vortaro.de/revo/art/ar.html>
+[22] Reta Vortaro, articles *plekt/i*, <https://www.reta-vortaro.de/revo/art/plekt.html>, and *-ar*, <https://www.reta-vortaro.de/revo/art/ar.html>
 
 ---
 
