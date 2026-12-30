@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "f8a1ceb",
+  rev: "a27a28b",
 )
 
 #emph[This paper says why plektaro exists and what it wants to become. What it can do today is in the
@@ -218,9 +218,14 @@ A forge that says \"you do not have to trust us\" has to be open, or the sentenc
 an approval is checked, and to write a program of their own that checks it. The description of the notes and rules is
 therefore public, and other forges and tools are welcome to use the same ones.
 
-plektaro is published by falkOSS. The server is under AGPL-3.0-or-later, so that improvements stay free even when someone offers
-it as a service. What other programs build in to sign and to verify is under MIT, because a check is worth more the more
-places perform it.
+plektaro has a format of its own, although gittuf already had one. It needs approvals for putting something into
+operation, works that are not code, and signatures meant to withstand quantum computers. The reasons are written down
+in public, so that anybody can object to them.
+
+plektaro is published by #link("https://falkoss.org")[falkOSS];, which is being founded to work for the common good and
+measures itself against its #link("https://github.com/falkoss/manifesto")[manifesto];. The server is under AGPL-3.0-or-later,
+so that improvements stay free even when someone offers it as a service. What other programs build in to sign and to
+verify is under MIT, because a check is worth more the more places perform it.
 
 There is one edition with everything in it. The protection that organisations need most is exactly what usually ends up
 in the expensive tier; here a school gets the same as a corporation. There is no telemetry. And whoever wants to leave can
