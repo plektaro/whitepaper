@@ -1,7 +1,7 @@
 ---
 title: plektaro
 subtitle: "Where every work comes together"
-version: 0.3
+version: 0.4
 status: Draft
 ---
 
@@ -241,10 +241,17 @@ stakes something important on it.
 ```
 plekti   (Esperanto: to braid)
    -aro  (Esperanto: a whole of many)
-→ plektaro – a braid
+→ plektaro – many strands, one braid
 ```
 
-*plektaro* is Esperanto: *plekti*, to braid – to join several strands by crossing them again and again [22] – and the suffix *-aro*, which makes one whole out of many, as *arbo* (tree) becomes *arbaro* (forest) [22]. Together they make a braid: the history of a work, where lines part and come back together. Said plek-TA-ro; on the command line the short alias is `plk`.
+*plektaro* is Esperanto: *plekti*, to braid – to join several strands by crossing them again and again [22] – and the
+suffix *-aro*, which makes one whole out of many, as *arbo* (tree) becomes *arbaro* (forest) [22]. Together they make
+a braid: the history of a work, where lines part and come back together. The word is our own. For a braided thing the
+dictionary has *plektaĵo* [22]; *plektaro* puts the weight on the many that become one whole. Said plek-TA-ro; on the
+command line the short alias is `plk`.
+
+The mark shows it: many fibres branch towards both edges, the possibilities of a work. In the middle they meet, and a
+bright clamp holds them together. That is the state people have agreed on.
 
 ## Sources
 
