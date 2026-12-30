@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "8b1e708",
+  rev: "b24ec5e",
 )
 
 #emph[This paper says why plektaro exists and what it wants to become. What it can do today is in the
@@ -138,8 +138,9 @@ From this follow six principles:
 
 - #strong[Everybody can check.] Whoever has a copy can verify that the rules were kept, offline, without an account, and without
   trusting the server it came from. The server becomes a helper; it stops being a witness that has to be believed.
-- #strong[An approval means one thing exactly.] It names one state of the work, down to the last character. If anything changes
-  afterwards, the approval no longer fits, and it shows.
+- #strong[An approval means one thing exactly.] It names one state of the work, down to the last character. If anything
+  changes afterwards, the approval no longer fits, and it shows. Where the rules allow an exception, the exception is
+  written in the rules, for everybody to read.
 - #strong[The rules protect themselves.] Who may change what is written down in the work and signed as well. A new rule takes effect
   only if those agree whose consent the old rules ask for. Nobody can quietly lower the bar, administrators included.
 - #strong[People count, not accounts.] \"Two people\" means two different persons, however many devices or keys they have.
@@ -147,6 +148,10 @@ From this follow six principles:
   without any.
 - #strong[Made to last.] Agreements have to be verifiable for as long as the work exists. They are therefore signed with a proven
   method and additionally with one designed to withstand future quantum computers.
+
+plektaro does not invent its own cryptography. Keys, signatures and the signed log come from
+#link("https://kernoid.org")[kernoid];, the common foundation of the falkOSS projects. What is examined and repaired there
+helps all of them.
 
 === Preventing and noticing
 <preventing-and-noticing>
@@ -158,10 +163,14 @@ after enough of the right people have approved. A work for which a mistake must 
 which it has to be #emph[noticed] does not. plektaro is meant to offer both and to say each time which one people are looking at.
 Confusing the two would be the most dangerous misunderstanding.
 
-Some things no forge can take away from people. A stolen key signs like a real one until its loss is noticed. A trusted person
-can abuse trust. Two people can both overlook the same thing. And a copy in which the newest notes are missing gives itself
-away only if somebody has seen a newer state. What plektaro can do is leave a trail that nobody can wipe away unnoticed, and
-make sure that one person alone is not enough where two were agreed.
+Some things no forge can take away from people. A stolen key signs like a real one until its loss is noticed. A
+trusted person can abuse trust. Two people can both overlook the same thing. And a copy in which the newest notes are
+missing gives itself away only if somebody has seen a newer state. Whoever fetches a work for the first time has to
+know from somewhere else that it is the right one, because a forged work can be consistent in itself. And whoever
+approves on a web page trusts the server that delivers the page; an app of one\'s own does not need that.
+
+What plektaro can do is leave a trail that nobody can wipe away unnoticed, and make sure that one person alone is not
+enough where two were agreed.
 
 === What should not last
 <what-should-not-last>
