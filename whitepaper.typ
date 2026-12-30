@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "d83a56a",
+  rev: "e6b46d8",
 )
 
 #emph[This paper says why plektaro exists and what it wants to become. What it can do today is in the
@@ -19,10 +19,11 @@
 Three people look after a program that thousands use. They have an agreement: nothing is released unless two of them have
 looked at it. One evening a new version appears. Did two people agree to it?
 
-Whoever wants to know looks at a web page. It shows two green ticks, two names and a time. The page belongs to the company
-or the club that runs the server, and the ticks are entries in its database. Whoever administers that database could have
-set them, and so could whoever broke into it. The program itself, copied to one\'s own computer with its complete history,
-does not contain a word about the agreement.
+Whoever wants to know looks at a web page. It shows two green ticks, two names and a time. The page belongs to the
+company or the club that runs the server, and the ticks are entries in its database. Whoever administers that database
+could have set them, and so could whoever broke into it. The program itself, copied to one\'s own computer with its
+complete history, contains nothing about the agreement that could be checked. At best somebody has typed two names
+into it.
 
 This would be a detail if only programmers were concerned. But software today is put together from the work of strangers. The
 program that opens a hospital\'s files, moves a payment or controls a heating system contains hundreds of parts, each made
@@ -39,8 +40,9 @@ Two cases show what that means:
   Linux systems. Someone had worked on the maintainer\'s trust for well over a year, until they could publish releases
   themselves. The script that armed the backdoor was in the published package and not in the public source code \[3\].
 
-No tool replaces careful people, and in the second case the attacker #emph[was] one of the trusted people. But both attacks used
-the same gap: between what was agreed and what was delivered there was nothing that others could have compared.
+No tool replaces careful people, and in the second case the attacker #emph[was] one of the trusted people. But both attacks
+used the same gap: between what was agreed and what was delivered. Nothing said, in a form a computer can check, what
+should have arrived.
 
 === Agreements that stay behind
 <agreements-that-stay-behind>
