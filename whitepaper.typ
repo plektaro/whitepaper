@@ -4,355 +4,260 @@
 #show: plektaro.with(
   title: "plektaro",
   subtitle: [Where every work comes together],
-  version: "0.2",
+  version: "0.3",
   date: none,
   status: "Draft",
-  stand: "2026-12-26",
-  rev: "a35066c",
+  stand: "2026-12-30",
+  rev: "b5f029d",
 )
 
-== 1. Summary
-<1-summary>
-plektaro is a forge -- a place where people work on something together -- written in Rust and free software. It keeps
-the shared memory of a work: its states and history, its branches and merges, and the agreements made about it --
-who may change what, who reviewed it, who approved a release.
+#emph[This paper says why plektaro exists and what it wants to become. What it can do today is in the
+#link("https://github.com/plektaro/plektaro")[main repository];.]
 
-Today those agreements live in the database of whatever forge hosts the work. They do not travel with it, nobody can
-check them without trusting the forge, and the ones organisations need most -- required reviewers before a
-deployment, protected environments -- are part of paid plans at the large forges and missing at the free ones
-(section 2).
+== 1. The problem
+<1-the-problem>
+Three people look after a program that thousands use. They have an agreement: nothing is released unless two of them have
+looked at it. One evening a new version appears. Did two people agree to it?
 
-plektaro writes the agreements into the work itself, as signed events kept beside its Git history:
+Whoever wants to know looks at a web page. It shows two green ticks, two names and a time. The page belongs to the company
+or the club that runs the server, and the ticks are entries in its database. Whoever administers that database could have
+set them, and so could whoever broke into it. The program itself, copied to one\'s own computer with its complete history,
+does not contain a word about the agreement.
 
-- #strong[Rules] -- protected branches and tags, required reviews, files that need particular reviewers, environments such
-  as `production` with their approvers. A change of the rules needs the consent the old rules ask for.
-- #strong[Signed approvals] -- a deployment gets its secrets only when enough of the right people approved exactly that
-  commit for exactly that environment.
-- #strong[Verifiable by anyone] -- after a `git clone`, offline, with `plk verify`, without trusting a server.
+This would be a detail if only programmers were concerned. But software today is put together from the work of strangers. The
+program that opens a hospital\'s files, moves a payment or controls a heating system contains hundreds of parts, each made
+somewhere else, each with agreements of its own about who may change it. Those agreements are what everybody downstream
+relies on. Hardly anybody can check them.
 
-One program, `plektaro` (short `plk`), runs #strong[self-hosted] as a server that enforces the rules, #strong[federated] with
-other servers, or #strong[local-first] on a device, where copies sync through any Git remote or end-to-end encrypted
-through a relay. Code is the first kind of work it serves; the same model fits text, designs, data or law.
+Two cases show what that means:
 
-plektaro is published by falkOSS under the AGPL-3.0-or-later, everything included, without telemetry. Its SDK, which
-other forges and CI systems can embed to check the same rules, is under MIT.
+- #strong[A label that was moved.] In March 2025, attackers took a building block that more than 23,000 projects used in their
+  automated work. They did not publish a new version. They changed the labels of old ones, so that they pointed to
+  malicious code \[1\]. Whoever relied on a version number that had been good for years got something else under the same name.
+  Access keys and private keys were exposed \[2\].
+- #strong[A parcel that did not match.] In 2024 a backdoor was found in XZ Utils, a small compression program that is part of many
+  Linux systems. Someone had worked on the maintainer\'s trust for well over a year, until they could publish releases
+  themselves. The script that armed the backdoor was in the published package and not in the public source code \[3\].
 
-== 2. The problem
-<2-the-problem>
-=== 2.1 Git remembers; it does not agree
-<21-git-remembers-it-does-not-agree>
-Git keeps the history of a work and lets it branch and merge. It knows nothing about what the people working on it
-agreed: who may push to the main branch, which reviews a merge needs, who decided that a release goes to production.
-Forges keep this in their own databases, outside the repository. A work that moves to another forge leaves its
-agreements behind, and a reader of the repository has to take the forge\'s word for them.
+No tool replaces careful people, and in the second case the attacker #emph[was] one of the trusted people. But both attacks used
+the same gap: between what was agreed and what was delivered there was nothing that others could have compared.
 
-Git can sign commits and tags, but a signature only says who made a change -- not whether the change was allowed, nor
-who agreed to it.
+=== Agreements that stay behind
+<agreements-that-stay-behind>
+There is a second, quieter side to it. A project that moves to another home takes its files and their history along. Its
+discussions, reviews and settings are another matter: GitHub\'s own guide to moving calls them metadata and says that taking
+them along needs special tools, which do not exist for every path \[4\]. The most valuable part, #emph[why] something is as it is
+and who agreed, is the part most closely tied to the place.
 
-=== 2.2 The important agreements cost money
-<22-the-important-agreements-cost-money>
-The agreements an organisation needs before something reaches production are, at the large forges, part of paid
-plans:
+=== Agreements that cost extra
+<agreements-that-cost-extra>
+The most important agreements are often for sale. \"Nothing goes live until someone else has approved it\" is a rule any two
+people can have. At GitHub, required reviewers for such a step are available on the Free, Pro and Team plans for public
+projects only \[5\]. At GitLab, approvals for deployments belong to the paid tiers Premium and Ultimate \[6\]. A small clinic, a
+town or an association that wants two pairs of eyes on its own private system pays for it, builds something itself, or goes
+without.
 
-- #strong[GitHub:] environments -- and with them required reviewers for a deployment -- are available on the free plan for
-  public repositories only; private repositories need GitHub Pro or GitHub Team \[3\].
-- #strong[GitLab:] protected environments and deployment approvals are in the Premium and Ultimate tiers \[4\]\[5\].
+== 2. How it came to this
+<2-how-it-came-to-this>
+For its first decade, the Linux kernel was put together from patches and archive files that people sent to each other. From
+2002 on, the project used a commercial tool whose maker let it be used free of charge. In 2005 that permission was
+withdrawn, and the community built its own replacement: Git \[7\]. One of its aims was to be fully distributed. Every copy is
+complete. No copy needs the permission of another, and no company can take the history away.
 
-The free forges mostly lack them:
+Git solved the problem that had hurt: it keeps the #emph[memory] of a work and lets people try things on the side and bring them
+back together. It left out what did not hurt at the time, namely how people agree. For that they had mailing lists.
 
-- #strong[Gitea] ignores `environment` in Actions workflows \[6\].
-- #strong[Forgejo] documents no environments with required reviewers; a proposal to add environments, with protection
-  rules later, was still open on 2026-12-19 \[7\].
+Then came the forges, web sites on which people work on a project together: Google Code in 2006, GitHub in 2008 \[8, 9\]. They
+made working together so easy that millions of people who would never have written to a mailing list took part. It was a
+real gift. Around the distributed memory they placed what Git lacked -- proposals, reviews, permissions, approvals -- and kept
+it where web sites keep things, in their own database.
 
-The reasons are understandable: these functions are dry, security-critical and needed mostly by organisations -- a
-natural thing to charge for, and not what volunteers build for themselves. The result is the same: a small
-organisation that wants \"nothing reaches production unless two people agreed\" pays for it, or builds it from scripts,
-or goes without.
+So a system that had been built to need no centre got one again. What this means shows when something happens to the centre:
 
-=== 2.3 Not only code
-<23-not-only-code>
-Branches, reviews and approvals are not specific to programs. A text is drafted, reviewed and released; a regulation
-is amended and enacted; a set of bookings is prepared, checked and closed; a map or a data set is corrected and
-published. Each of these needs the same three things: a history, the possibility to try something on the side and
-bring it back, and a record of who agreed. Forges are built around source code and leave the others to tools that
-have none of the three.
+- #strong[It closes.] Google Code shut down in January 2016. Google announced it ten months ahead and offered tools for moving,
+  mostly to GitHub \[8\].
+- #strong[It changes hands.] Microsoft bought GitHub in 2018 \[9\]. For most projects little changed. None of them was asked.
+- #strong[It has to obey.] In July 2019, GitHub restricted accounts in Iran, Syria and Crimea because of American sanctions. The
+  people there lost access to their private projects \[10\].
 
-== 3. The idea
-<3-the-idea>
-plektaro sees a work in three layers:
+None of these cases needed bad will. It is simply what happens when the shared memory of the world\'s software has a
+landlord.
 
-#figure(
-  align(center)[#table(
-    columns: 3,
-    align: (auto,auto,auto,),
-    table.header([Layer], [What it holds], [Who keeps it today],),
-    table.hline(),
-    [#strong[memory];], [the states of a work and its history], [Git],
-    [#strong[possibilities];], [branches that part, merges that bring them together], [Git],
-    [#strong[agreement];], [proposals, reviews, approvals -- and the rules that say which a change needs], [the forge\'s database],
-  )]
-  , kind: table
-  )
+== 3. What there is today
+<3-what-there-is-today>
+#strong[GitHub and GitLab] have shown what working together can feel like, and much of what people expect of a forge was worked
+out there. They also have good answers for organisations: protected branches, required reviews, environments with approvers.
+GitHub can attach signed statements to finished programs that say from which source and by which process they were built \[11\].
+What stays is the question of trust. The rules are settings of the platform, and by default GitHub lets administrators
+bypass the protection of an environment \[5\]. That can be switched off, but someone outside does not see it in the work.
 
-Git has the first two; forges bolt the third on from outside. plektaro makes it part of the work: every agreement is
-a signed event, kept with the history and checked the same way everywhere.
+#strong[Forgejo and Gitea] are free software that anybody can run. Whoever wants to be independent of a large platform is well
+served by them, and Forgejo can require approvals before something is merged \[12\]. An approval before something goes live is
+missing: Gitea ignores the setting \[13\], and in Forgejo the design was still being discussed in the autumn of 2026 \[14\]. And one\'s own server
+has the same construction as the large one. The agreements are in its database, only the landlord is somebody else.
 
-From that follow three properties:
+#strong[Fossil] took another way. It builds bug tracking, a wiki and a forum into the version control system itself, all
+in one small program \[15\]. It is a world of its own beside Git, where most projects are today.
 
-+ #strong[The work carries its agreements.] Cloned, mirrored or moved to another server, it keeps its rules, reviews and
-  approvals.
-+ #strong[Anyone can check them.] The signatures and the rules are in the work; checking needs no account and no trust in
-  the server.
-+ #strong[Where it runs is a choice.] The same events work on a server, between federated servers and on a laptop with no
-  server at all. What changes is only who can #emph[prevent] a broken rule (section 4.4).
+#strong[Radicle] does without a central server. Issues, discussions and reviews are signed and kept in Git itself, and copied
+from one participant to the next \[16\]. That is close to plektaro in spirit. Its subject is collaboration without a centre;
+an organisation that wants a server to #emph[refuse] what breaks its rules is looking for something else.
 
-== 4. How it works
-<4-how-it-works>
-=== 4.1 Signed events
-<41-signed-events>
-Every agreement is an #strong[event];: an immutable fact -- who did what, when -- encoded as canonical JSON and identified by
-the SHA-256 hash of that encoding. Events are never changed or removed; withdrawing an approval is a new event. Two
-copies of the events merge by union, in any order, with the same result, and what contradicts is reported rather than
-resolved silently.
+#strong[Tangled] connects many servers with one identity. Its issues and proposals are records signed by their authors, and
+projects can live on one\'s own machine \[17\]. It shows how lively a network of forges can be.
 
-The kinds of events cover persons and their keys, the work\'s founding, moves of branches and tags, proposals and
-reviews, rule sets, and requests and approvals for deployments. A review holds for exactly one commit; when a proposal
-moves on, earlier approvals no longer count unless the rules say otherwise.
+#strong[gittuf] is the closest relative. It keeps the rules and a signed log of all changes in the repository, so that the forge
+is no longer a single point of trust, and anybody can check whether the rules were kept \[18\]. plektaro takes several ideas
+from it. gittuf is made to be added to an existing forge and limits itself to rules for who may write \[18\]. Approvals
+for putting something into operation are outside it, and so is the place where people read, discuss and decide.
 
-The events are kept in two places, byte for byte the same:
+Each of them holds a piece of the answer. What is missing is a place to work together that is as pleasant as the large
+platforms and whose agreements belong to the work and can be checked by everyone.
 
-- #strong[in the work\'s Git repository];, under the ref `refs/plektaro/log` -- one file per event, added and never changed.
-  They come with every clone, and every Git remote can carry them;
-- #strong[in a kernoid space] -- for the relay and end-to-end encryption (section 5.3).
+== 4. The idea
+<4-the-idea>
+#strong[The agreement belongs to the work, not to the server.]
 
-The format is specified in RFC 0001 #emph[Events and rules] in the main repository.
+A work that several people create has three layers. The first is its #emph[memory];: what it was, step by step. The second is its
+#emph[possibilities];: the attempts made on the side, and the points where they come together again. The third is the #emph[agreement];:
+what was proposed, who looked at it, who said yes, and which rules said whose yes was needed. Git carries the first two.
+plektaro adds the third and treats it in the same way.
 
-=== 4.2 Rules
-<42-rules>
-A work\'s rules are written down in a file, `.plektaro/rules.toml`, and become binding as a signed event:
+Every agreement becomes a small signed note: #emph[I, this person, approve exactly this state for exactly this purpose.] The notes
+are kept beside the history. They are only ever added, never changed; whoever changes their mind writes a new one. When the
+work is copied, they are copied with it.
 
-```toml
-rules   = { group = "maintainers", threshold = 2 }   # who changes the rules
+From this follow six principles:
 
-[groups]
-maintainers = ["ada", "lin"]
-ops         = ["kim", "lin"]
+- #strong[Everybody can check.] Whoever has a copy can verify that the rules were kept, offline, without an account, and without
+  trusting the server it came from. The server becomes a helper; it stops being a witness that has to be believed.
+- #strong[An approval means one thing exactly.] It names one state of the work, down to the last character. If anything changes
+  afterwards, the approval no longer fits, and it shows.
+- #strong[The rules protect themselves.] Who may change what is written down in the work and signed as well. A new rule takes effect
+  only if those agree whose consent the old rules ask for. Nobody can quietly lower the bar, administrators included.
+- #strong[People count, not accounts.] \"Two people\" means two different persons, however many devices or keys they have.
+- #strong[The place is a choice.] The same work can live on one\'s own server, on several that know each other, or on a laptop
+  without any.
+- #strong[Made to last.] Agreements have to be verifiable for as long as the work exists. They are therefore signed with a proven
+  method and additionally with one designed to withstand future quantum computers.
 
-[[protect]]
-refs    = "refs/heads/main"
-reviews = { group = "maintainers", threshold = 1, author_counts = false }
-force   = false
+=== Preventing and noticing
+<preventing-and-noticing>
+A signature is not a lock. Whoever holds a copy can change that copy; that is what freedom means. What they cannot do is
+make others believe that the change was agreed.
 
-[[environment]]
-name      = "production"
-commits   = "refs/tags/v*"
-approvals = { group = "ops", threshold = 1, requester_counts = false }
-valid_for = "PT1H"
-```
+A server can do more. It can refuse a change that breaks the rules, and it can hand out the keys to a running system only
+after enough of the right people have approved. A work for which a mistake must be #emph[impossible] needs such a server. A work for
+which it has to be #emph[noticed] does not. plektaro is meant to offer both and to say each time which one people are looking at.
+Confusing the two would be the most dangerous misunderstanding.
 
-Thresholds count distinct persons, not keys. A new rule set takes effect only with the approvals the rule set #emph[in
-force] asks for -- nobody can weaken the rules on their own.
+Some things no forge can take away from people. A stolen key signs like a real one until its loss is noticed. A trusted person
+can abuse trust. Two people can both overlook the same thing. And a copy in which the newest notes are missing gives itself
+away only if somebody has seen a newer state. What plektaro can do is leave a trail that nobody can wipe away unnoticed, and
+make sure that one person alone is not enough where two were agreed.
 
-=== 4.3 Approving a deployment
-<43-approving-a-deployment>
-+ A CI job that wants to deploy writes a signed #strong[deployment request];: this commit, this environment, this run.
-+ The approvers see it -- in the web app, the terminal, the apps -- and sign an #strong[approval] of exactly that request.
-+ Before the job gets its secrets, the #strong[verifier] checks: the commit is on a matching ref, put there by a valid
-  move; enough distinct persons of the right group approved; none is the requester, none withdrew, none is too old,
-  no key used is revoked.
-+ Only then are the secrets handed out. The runner records the result.
+== 5. The vision
+<5-the-vision>
+You download a program on which your work depends. Before it starts for the first time, your computer checks: this is the
+state that was released, three people agreed to it, and the rules of the project ask for two. No company vouches for that.
+You can read it in the work itself.
 
-The verifier is a small program that runs in any CI, not only plektaro\'s. How it hands out secrets -- from plektaro\'s
-server or from stores such as OpenBao or SOPS -- is #strong[OPEN];.
+A small team wants to put something into operation on a Friday afternoon. The request appears on a colleague\'s phone, with
+exactly what will change. They read it, find a mistake, and say no. On Monday the corrected version goes live with two
+signatures. This costs nothing extra, because caution should not be a premium feature.
 
-=== 4.4 Who enforces what
-<44-who-enforces-what>
-#figure(
-  align(center)[#table(
-    columns: 3,
-    align: (auto,auto,auto,),
-    table.header([Mode], [Enforces], [Verifies],),
-    table.hline(),
-    [#strong[self-hosted];], [the server refuses pushes, merges and deployment secrets that break the rules, and every rewrite of the events], [everyone, after a clone],
-    [#strong[federated];], [each server for the works it hosts], [everyone],
-    [#strong[local-first];], [nothing -- any copy can be changed by whoever holds it], [everyone: a broken rule is visible and reported, and a deployment verifier refuses],
-  )]
-  , kind: table
-  )
+A project moves. The old server is switched off, the new one starts, and nothing is missing: not the discussion of five years
+ago in which someone explained why it must not be done differently, not the approval of the first release. Moving house has
+become something one does in an afternoon.
 
-Signatures in a repository are not access control. A work that needs a push to be #emph[impossible] needs a server; a work
-that needs it to be #emph[detected] does not. The documentation says so plainly, because confusing the two is the most
-likely mistake.
+On a train without a connection, two people compare their work directly, laptop to laptop. Later it reaches the others,
+through whichever server happens to be there, and one that only passes it on does not need to be able to read it.
 
-=== 4.5 Signatures for decades
-<45-signatures-for-decades>
-Every event is signed twice: with #strong[Ed25519];, small and reviewed for years, and with #strong[ML-DSA-65] (FIPS 204),
-which is designed to withstand quantum computers. A signature counts only when both hold. A work\'s record of who
-approved what is meant to hold for as long as the work exists, and a signature made today should still prove
-something when quantum computers can break the classical half. The price is size: a signed event is about 5 KB, most
-of it the post-quantum signature.
+And the word #emph[work] gets its full meaning back. An association drafts its statutes, tries a different wording on the side, and
+the assembly\'s decision is attached to exactly the text it decided on. A town council can show what was amended between two
+versions and who voted for it. A group translates a book, a treasurer closes the books of a year, volunteers correct a map.
+They all need what programmers have had for twenty years, a memory and the freedom to try things, and in addition what
+programmers are still missing: a record of the agreement that belongs to them.
 
-The construction is kernoid\'s (section 5.3). It has not been reviewed by an independent cryptographer yet --
-#strong[OPEN];, and a condition before a work depends on it.
+That is the aim: #strong[a place where every work comes together, and where what was agreed can neither be bought, nor lost, nor
+secretly changed.]
 
-=== 4.6 Large and long-lived works
-<46-large-and-long-lived-works>
-A work with 100,000 events holds about 500 MB of them before Git compresses them. Two mechanisms, generalised in
-kernoid for this purpose, keep that manageable and honest:
+== 6. Why free and open
+<6-why-free-and-open>
+A forge that says \"you do not have to trust us\" has to be open, or the sentence is worthless. Everyone must be able to read how
+an approval is checked, and to write a program of their own that checks it. The description of the notes and rules is
+therefore public, and other forges and tools are welcome to use the same ones.
 
-- #strong[Checkpoints] -- a signed Merkle root over all events up to a point. A new copy trusts what a checkpoint covers
-  without checking every old signature.
-- #strong[Signed heads] -- a device\'s or server\'s signed statement of what it has seen. A copy that withholds newer events
-  is found out by anyone holding a newer head. Without one, a withheld copy cannot be detected -- a limit shared by
-  comparable designs such as gittuf \[8\].
+plektaro is published by falkOSS. The server is under AGPL-3.0-or-later, so that improvements stay free even when someone offers
+it as a service. What other programs build in to sign and to verify is under MIT, because a check is worth more the more
+places perform it.
 
-== 5. Architecture
-<5-architecture>
-=== 5.1 One program
-<51-one-program>
-plektaro is one program with one data model:
+There is one edition with everything in it. The protection that organisations need most is exactly what usually ends up
+in the expensive tier; here a school gets the same as a corporation. There is no telemetry. And whoever wants to leave can
+take everything along, agreements included. That follows from the idea itself: what belongs to the work leaves with the work.
 
-#figure(
-  align(center)[#table(
-    columns: 2,
-    align: (auto,auto,),
-    table.header([Command], [What it does],),
-    table.hline(),
-    [`plektaro serve`], [a server: Git over SSH and HTTP, the web app, the API, enforcement of the rules],
-    [`plektaro relay`], [a relay for local-first works (a kernoid relay for plektaro\'s spaces)],
-    [`plektaro` / `plk`], [on a device: the terminal interface, `plk verify`, sync],
-  )]
-  , kind: table
-  )
+A forge is itself a target, since so much depends on it. Openness does not make it secure. It allows others to look, and what
+they find to be repaired in public. Its cryptography in particular has to be examined by independent experts before anybody
+stakes something important on it.
 
-The core is written in Rust. Git repositories use the SHA-256 object format only; works in SHA-1 format are refused
-for now. Whether Git\'s protocols are built on gitoxide or on code from Tangled (section 6) is #strong[OPEN];.
-
-=== 5.2 Interfaces
-<52-interfaces>
-- #strong[Web app] -- Vite, Svelte and TypeScript, embedded into the binary; its API types are generated from the OpenAPI
-  description, which is itself generated from the code.
-- #strong[Terminal interface] -- ratatui, with keyboard and mouse.
-- #strong[Apps] -- Flutter, for the desktop and phones, in a repository of their own under MIT.
-- #strong[SDK] -- the Rust crate `plektaro-core` and its WebAssembly build (`plektaro-wasm`) for the web: signing,
-  verifying and syncing events on a device. A C interface for Flutter and other hosts comes with the apps. Under MIT,
-  so that other forges and CI systems can check plektaro\'s rules too.
-
-All interfaces work through one layer of the core; none has functions of its own. Colours, spacing and type of every
-interface -- this document included -- come from one set of design tokens.
-
-=== 5.3 kernoid as the foundation
-<53-kernoid-as-the-foundation>
-plektaro does not build what kernoid, another falkOSS project, already has:
-
-- #strong[Spaces and the relay] -- end-to-end encrypted sharing of events between devices, through a relay that sees
-  nothing (KPRs 0010 and 0012).
-- #strong[Hybrid keys and signed events] -- the keys of a device, and events signed on their own, verifiable in plain text
-  outside a space; plus checkpoints and signed heads (KPR 0013, accepted on 2026-12-19 for plektaro\'s needs
-  and generic for other programs).
-- #strong[Logging in] -- accounts through kernoid\'s OpenID Connect provider.
-
-kernoid gains from this as well: what plektaro needed has become part of the foundation every program on kernoid can
-use, without changing anything that exists.
-
-== 6. Related work
-<6-related-work>
-#figure(
-  align(center)[#table(
-    columns: 3,
-    align: (auto,auto,auto,),
-    table.header([Project], [What it is], [What plektaro takes],),
-    table.hline(),
-    [GitHub, GitLab], [hosted and self-hosted forges], [environments and approvals as a model of what users expect \[3\]\[4\]\[5\]],
-    [Forgejo, Gitea], [free self-hosted forges in Go], [the behaviour and API of a familiar forge; code only from Gitea or Forgejo up to v8 (MIT) -- Forgejo from v9 is under the GPL],
-    [Tangled], [a federated forge on the AT Protocol, with self-hostable \"knots\" for repositories and \"spindles\" for CI \[9\]], [parts of its code, with their origin noted -- under MIT by our research of 2026-12-18, #strong[OPEN];: to be confirmed],
-    [Radicle], [a peer-to-peer forge built on Git, under MIT and Apache-2.0 \[10\]], [the idea that collaboration data travels with the repository],
-    [gittuf], [an OpenSSF project (beta, Apache-2.0): rules and a signed log of ref changes in the repository, verified on the client \[8\]], [the log of ref moves, rule changes approved by the rules in force, thresholds of persons -- in plektaro\'s own format],
-  )]
-  , kind: table
-  )
-
-plektaro does not use gittuf\'s format: it needs approvals for environments and enforcement on a server, which gittuf
-does not cover; one event model with kernoid; post-quantum signatures, which Git\'s signature formats cannot carry;
-and works that are not code \[8\].
-
-== 7. Security
-<7-security>
-What plektaro protects against:
-
-- #strong[A forged or altered agreement] -- every event is signed; a changed event has another identity.
-- #strong[A rewritten history of agreements] -- events are only ever added; a server refuses a rewrite, a verifier reports
-  one.
-- #strong[A server that lies] -- anyone can check the rules after a clone, without trusting the server.
-- #strong[One person deploying alone] -- thresholds of distinct persons, and the requester does not count.
-- #strong[Withheld events] -- detectable with a newer signed head (section 4.6).
-
-What it does not protect against:
-
-- #strong[A local-first copy changed by its holder] -- detected, not prevented (section 4.4).
-- #strong[A stolen key];, until it is revoked -- a revocation as compromised invalidates what the key signed after the loss.
-- #strong[A withheld copy when nobody holds a newer head.]
-- #strong[Flaws in plektaro itself] -- a forge parses untrusted input (Git packs, protocols) and needs continuous security
-  work: a reporting address and process, fuzzing of every parser, and an independent review of the cryptography
-  (#strong[OPEN];: who pays for it).
-
-== 8. Licences and governance
-<8-licences-and-governance>
-#figure(
-  align(center)[#table(
-    columns: 2,
-    align: (auto,auto,),
-    table.header([What], [Licence],),
-    table.hline(),
-    [plektaro (server, web app, terminal interface)], [AGPL-3.0-or-later],
-    [SDK (`plektaro-core`, `-wasm`) and the apps], [MIT],
-    [whitepaper, RFCs, documentation], [CC BY 4.0],
-    [brand artwork], [CC BY-ND 4.0],
-    [name and logo], [trademark of falkOSS (#strong[OPEN];: search and registration)],
-  )]
-  , kind: table
-  )
-
-plektaro is a project of falkOSS -- Falcon Lake Open Source Software gUG (haftungsbeschränkt) i. G., a non-profit
-from Falkensee, Germany. Two principles hold for every falkOSS project:
-
-- #strong[Everything included] -- one edition, every feature free under the project\'s licence; no paid tiers, licence keys
-  or unlocks. Money comes from services -- running it, support, development on request -- never from unlocking.
-- #strong[No telemetry] -- only connections that are technically needed or that users start themselves.
-
-Contributions come with a sign-off under the Developer Certificate of Origin; there is no contributor licence
-agreement.
-
-== 9. The name
-<9-the-name>
+== 7. The name
+<7-the-name>
 ```
 plekti   (Esperanto: to braid)
    -aro  (Esperanto: a whole of many)
 → plektaro – a braid
 ```
 
-#emph[plektaro] is Esperanto: #emph[plekti];, to braid \[1\] -- to join several strands by crossing them again and again -- and the suffix #emph[-aro];, which makes one whole out of many, as #emph[arbo] (tree) becomes #emph[arbaro] (forest) \[2\]. Together they make a braid: the history of a work, where lines part and come back together. Said plek-TA-ro; on the command line the short alias is `plk`.
-
-== 10. Roadmap
-<10-roadmap>
-+ #strong[Prototype] (goal: end of 2026): the signed events of RFC 0001 and the verifier `plk verify`, on kernoid\'s
-  signed events.
-+ #strong[Using it ourselves] (goal: early 2027): Git over SSH and HTTP with SHA-256; organisations, repositories and
-  teams; logging in through kernoid; in the web app code, commits, diffs, issues and proposals with reviews; CI runs;
-  environments with required approvers and signed approvals from the first day; import from GitHub.
-+ #strong[Then:] the relay and peer-to-peer, the terminal interface and the apps, pages, packages, federation.
-
-The dates are goals, not promises.
+#emph[plektaro] is Esperanto: #emph[plekti];, to braid -- to join several strands by crossing them again and again \[19\] -- and the suffix #emph[-aro];, which makes one whole out of many, as #emph[arbo] (tree) becomes #emph[arbaro] (forest) \[19\]. Together they make a braid: the history of a work, where lines part and come back together. Said plek-TA-ro; on the command line the short alias is `plk`.
 
 == Sources
 <sources>
-+ Reta Vortaro, article #emph[plekt/i] (plekti). #link("https://www.reta-vortaro.de/revo/art/plekt.html");, retrieved 2026-12-18.
-+ Reta Vortaro, article #emph[-ar] (the suffix -aro). #link("https://www.reta-vortaro.de/revo/art/ar.html") -- OPEN: check the link (the dictionary was unavailable on 2026-12-19).
-+ GitHub Docs, #emph[Managing environments for deployment];. #link("https://docs.github.com/en/actions/deployment/targeting-different-environments/managing-environments-for-deployment");, retrieved 2026-12-19.
-+ GitLab Docs, #emph[Deployment approvals];. #link("https://docs.gitlab.com/ci/environments/deployment_approvals/");, retrieved 2026-12-19.
-+ GitLab Docs, #emph[Protected environments];. #link("https://docs.gitlab.com/ci/environments/protected_environments/");, retrieved 2026-12-19.
-+ Gitea Docs, #emph[Compared to GitHub Actions];. #link("https://docs.gitea.com/usage/actions/comparison");, retrieved 2026-12-19 (the documentation of the version in development).
-+ Forgejo, #emph[Forgejo Actions reference] #link("https://forgejo.org/docs/latest/user/actions/") and discussion 440, #emph[Gauging interest for a Forgejo Actions \"Environments\" feature] #link("https://codeberg.org/forgejo/discussions/issues/440");, both retrieved 2026-12-19.
-+ gittuf. #link("https://gittuf.dev");, #link("https://github.com/gittuf/gittuf") (v0.18.0, design document), retrieved 2026-12-19.
-+ Tangled. #link("https://tangled.org");, retrieved 2026-12-19.
-+ Radicle. #link("https://radicle.dev");, retrieved 2026-12-19.
+Web pages retrieved on 2026-12-30.
+
+\[1\] GitHub Advisory Database, GHSA-mrrh-fwg8-r2c3 (tj-actions/changed-files).
+#link("https://github.com/advisories/GHSA-mrrh-fwg8-r2c3")
+
+\[2\] CISA, alert on tj-actions/changed-files, 18 March 2025.
+#link("https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-tj-actionschanged-files-cve-2025-30066-and-reviewdogaction")
+
+\[3\] Russ Cox, #emph[Timeline of the xz open source attack];, 2024. #link("https://research.swtch.com/xz-timeline")
+
+\[4\] GitHub Docs, #emph[Planning your migration to GitHub];.
+#link("https://docs.github.com/en/migrations/overview/planning-your-migration-to-github")
+
+\[5\] GitHub Docs, #emph[Deployments and environments];.
+#link("https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments")
+
+\[6\] GitLab Docs, #emph[Deployment approvals];. #link("https://docs.gitlab.com/ci/environments/deployment_approvals/")
+
+\[7\] Scott Chacon and Ben Straub, #emph[Pro Git];, \"A Short History of Git\".
+#link("https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git")
+
+\[8\] Google Open Source Blog, #emph[Bidding farewell to Google Code];, March 2015.
+#link("https://opensource.googleblog.com/2015/03/farewell-to-google-code.html")
+
+\[9\] Wikipedia, #emph[GitHub];. #link("https://en.wikipedia.org/wiki/GitHub")
+
+\[10\] TechCrunch on GitHub\'s restrictions, 29 July 2019.
+#link("https://techcrunch.com/2019/07/29/github-ban-sanctioned-countries/")
+
+\[11\] GitHub Docs, #emph[Artifact attestations];.
+#link("https://docs.github.com/en/actions/concepts/security/artifact-attestations")
+
+\[12\] Forgejo documentation, branch and tag protection. #link("https://forgejo.org/docs/latest/user/protection/")
+
+\[13\] Gitea documentation, #emph[Compared to GitHub Actions];. #link("https://docs.gitea.com/usage/actions/comparison")
+
+\[14\] Forgejo, discussion 440 on environments.
+#link("https://codeberg.org/forgejo/discussions/issues/440")
+
+\[15\] Fossil, documentation, start page. #link("https://fossil-scm.org/home/doc/trunk/www/index.wiki")
+
+\[16\] Radicle. #link("https://radicle.dev")
+
+\[17\] Tangled. #link("https://tangled.org")
+
+\[18\] gittuf, #link("https://gittuf.dev");, and its design document,
+#link("https://github.com/gittuf/gittuf/blob/main/docs/design-document.md")
+
+\[19\] Reta Vortaro, articles #emph[plekt/i];, #link("https://www.reta-vortaro.de/revo/art/plekt.html");, and #emph[-ar];, #link("https://www.reta-vortaro.de/revo/art/ar.html")

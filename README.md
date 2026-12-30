@@ -4,7 +4,7 @@ The whitepaper of **plektaro** – where every work comes together: branches, me
 
 | File | Content | Status |
 |---|---|---|
-| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.2, draft |
+| [whitepaper.md](whitepaper.md) | the whitepaper – the only source | v0.3, draft |
 | [whitepaper.pdf](whitepaper.pdf) | set with Typst from the Markdown | generated |
 
 ## Building
