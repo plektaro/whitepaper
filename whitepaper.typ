@@ -4,11 +4,11 @@
 #show: plektaro.with(
   title: "plektaro",
   subtitle: [Where every work comes together],
-  version: "0.4",
+  version: "0.4.1",
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "bf5e512",
+  rev: "683187d",
 )
 
 #emph[This paper says why plektaro exists and what it wants to become. What it can do today is in the
@@ -109,12 +109,18 @@ copied from one participant to the next \[18\]. A project can also lay down how 
 before its main line changes \[18\]. That is close to plektaro in spirit. Its subject is collaboration without a centre;
 an organisation that wants a server to #emph[refuse] what breaks its rules is looking for something else.
 
+#strong[Haxy];, a young project, keeps issues, patches and discussions in the repository, too, in a branch of their own.
+They can be read and changed offline, and they move to another server together with the project. It is a single
+program, used in the terminal as well as in the browser \[19\]. Who may do what is kept by the server and, for now,
+stays behind when a project moves \[19\]. How an organisation agrees on rules, and proves that they were kept, is not
+its subject so far.
+
 #strong[Tangled] connects many servers with one identity. Its issues and proposals are records signed by their authors, and
-projects can live on one\'s own machine \[19\]. It shows how lively a network of forges can be.
+projects can live on one\'s own machine \[20\]. It shows how lively a network of forges can be.
 
 #strong[gittuf] is the closest relative, and it has shown that the central idea works. It keeps the rules, a signed log of
 all changes and signed approvals in the repository. A rule can ask for several of them, anybody can check whether it
-was kept, and all of it moves along when the project does \[20\]. plektaro takes several ideas from it. gittuf is made
+was kept, and all of it moves along when the project does \[21\]. plektaro takes several ideas from it. gittuf is made
 to be added to an existing forge. The place where people read, discuss and decide is outside it, and we have found no
 approval for putting something into operation.
 
@@ -175,7 +181,7 @@ enough where two were agreed.
 === What should not last
 <what-should-not-last>
 Keeping everything has a price. Notes and discussions name people, and sometimes they say more about somebody than
-they should. European law gives people the right, in certain cases, to have data about them erased \[21\]. plektaro
+they should. European law gives people the right, in certain cases, to have data about them erased \[22\]. plektaro
 wants to make that possible without breaking the proof: what a note says can be taken away, while it stays visible
 that there was one and that it was removed on purpose. And an approval should carry no more about a person than the
 check needs.
@@ -243,10 +249,10 @@ plekti   (Esperanto: to braid)
 → plektaro – many strands, one braid
 ```
 
-#emph[plektaro] is Esperanto: #emph[plekti];, to braid -- to join several strands by crossing them again and again \[22\] -- and the
-suffix #emph[-aro];, which makes one whole out of many, as #emph[arbo] (tree) becomes #emph[arbaro] (forest) \[22\]. Together they make
+#emph[plektaro] is Esperanto: #emph[plekti];, to braid -- to join several strands by crossing them again and again \[23\] -- and the
+suffix #emph[-aro];, which makes one whole out of many, as #emph[arbo] (tree) becomes #emph[arbaro] (forest) \[23\]. Together they make
 a braid: the history of a work, where lines part and come back together. The word is our own. For a braided thing the
-dictionary has #emph[plektaĵo] \[22\]; #emph[plektaro] puts the weight on the many that become one whole. Said plek-TA-ro; on the
+dictionary has #emph[plektaĵo] \[23\]; #emph[plektaro] puts the weight on the many that become one whole. Said plek-TA-ro; on the
 command line the short alias is `plk`.
 
 The mark shows it: many fibres branch towards both edges, the possibilities of a work. In the middle they meet, and a
@@ -302,12 +308,15 @@ Web pages retrieved on 2026-12-30.
 
 \[18\] Radicle, #link("https://radicle.dev");, and its protocol guide, #link("https://radicle.dev/guides/protocol")
 
-\[19\] Tangled. #link("https://tangled.org")
+\[19\] Haxy, README and documentation of its events. #link("https://github.com/xit-vcs/haxy");,
+#link("https://github.com/xit-vcs/haxy/blob/HEAD/docs/event.md")
 
-\[20\] gittuf, #link("https://gittuf.dev");, and its design document,
+\[20\] Tangled. #link("https://tangled.org")
+
+\[21\] gittuf, #link("https://gittuf.dev");, and its design document,
 #link("https://github.com/gittuf/gittuf/blob/main/docs/design-document.md")
 
-\[21\] Regulation (EU) 2016/679 (General Data Protection Regulation), Article 17.
+\[22\] Regulation (EU) 2016/679 (General Data Protection Regulation), Article 17.
 #link("https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng")
 
-\[22\] Reta Vortaro, articles #emph[plekt/i];, #link("https://www.reta-vortaro.de/revo/art/plekt.html");, and #emph[-ar];, #link("https://www.reta-vortaro.de/revo/art/ar.html")
+\[23\] Reta Vortaro, articles #emph[plekt/i];, #link("https://www.reta-vortaro.de/revo/art/plekt.html");, and #emph[-ar];, #link("https://www.reta-vortaro.de/revo/art/ar.html")
