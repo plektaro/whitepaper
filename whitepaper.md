@@ -157,6 +157,17 @@ can abuse trust. Two people can both overlook the same thing. And a copy in whic
 away only if somebody has seen a newer state. What plektaro can do is leave a trail that nobody can wipe away unnoticed, and
 make sure that one person alone is not enough where two were agreed.
 
+### What should not last
+
+Keeping everything has a price. Notes and discussions name people, and sometimes they say more about somebody than
+they should. European law gives people the right, in certain cases, to have data about them erased [19]. plektaro
+wants to make that possible without breaking the proof: what a note says can be taken away, while it stays visible
+that there was one and that it was removed on purpose. And an approval should carry no more about a person than the
+check needs.
+
+No server can call back the copies that others already have. That is the other side of a memory that belongs to
+everyone, and people have to be told before they write, not afterwards.
+
 ## 5. The vision
 
 You download a program on which your work depends. Before it starts for the first time, your computer checks: this is the
@@ -209,7 +220,7 @@ plekti   (Esperanto: to braid)
 → plektaro – a braid
 ```
 
-*plektaro* is Esperanto: *plekti*, to braid – to join several strands by crossing them again and again [19] – and the suffix *-aro*, which makes one whole out of many, as *arbo* (tree) becomes *arbaro* (forest) [19]. Together they make a braid: the history of a work, where lines part and come back together. Said plek-TA-ro; on the command line the short alias is `plk`.
+*plektaro* is Esperanto: *plekti*, to braid – to join several strands by crossing them again and again [20] – and the suffix *-aro*, which makes one whole out of many, as *arbo* (tree) becomes *arbaro* (forest) [20]. Together they make a braid: the history of a work, where lines part and come back together. Said plek-TA-ro; on the command line the short alias is `plk`.
 
 ## Sources
 
@@ -261,7 +272,10 @@ Web pages retrieved on 2026-12-30.
 [18] gittuf, <https://gittuf.dev>, and its design document,
 <https://github.com/gittuf/gittuf/blob/main/docs/design-document.md>
 
-[19] Reta Vortaro, articles *plekt/i*, <https://www.reta-vortaro.de/revo/art/plekt.html>, and *-ar*, <https://www.reta-vortaro.de/revo/art/ar.html>
+[19] Regulation (EU) 2016/679 (General Data Protection Regulation), Article 17.
+<https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng>
+
+[20] Reta Vortaro, articles *plekt/i*, <https://www.reta-vortaro.de/revo/art/plekt.html>, and *-ar*, <https://www.reta-vortaro.de/revo/art/ar.html>
 
 ---
 
@@ -269,5 +283,7 @@ Web pages retrieved on 2026-12-30.
 
 - OPEN: the compound *plektaro* is not a headword – to be confirmed by someone who speaks Esperanto.
 - OPEN: that Forgejo has no approval before a deployment rests on its documentation and discussion 440, not on its source code.
+- OPEN: how the content of a signed note is erased while the log stays verifiable; the RFC on events and rules does
+  not say it yet.
 - OPEN: an independent review of the hybrid signatures, and who pays for it; the vision depends on it.
 - OPEN: trademark search and registration.

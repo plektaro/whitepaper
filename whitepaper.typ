@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "b5f029d",
+  rev: "d83a56a",
 )
 
 #emph[This paper says why plektaro exists and what it wants to become. What it can do today is in the
@@ -156,6 +156,17 @@ can abuse trust. Two people can both overlook the same thing. And a copy in whic
 away only if somebody has seen a newer state. What plektaro can do is leave a trail that nobody can wipe away unnoticed, and
 make sure that one person alone is not enough where two were agreed.
 
+=== What should not last
+<what-should-not-last>
+Keeping everything has a price. Notes and discussions name people, and sometimes they say more about somebody than
+they should. European law gives people the right, in certain cases, to have data about them erased \[19\]. plektaro
+wants to make that possible without breaking the proof: what a note says can be taken away, while it stays visible
+that there was one and that it was removed on purpose. And an approval should carry no more about a person than the
+check needs.
+
+No server can call back the copies that others already have. That is the other side of a memory that belongs to
+everyone, and people have to be told before they write, not afterwards.
+
 == 5. The vision
 <5-the-vision>
 You download a program on which your work depends. Before it starts for the first time, your computer checks: this is the
@@ -208,7 +219,7 @@ plekti   (Esperanto: to braid)
 → plektaro – a braid
 ```
 
-#emph[plektaro] is Esperanto: #emph[plekti];, to braid -- to join several strands by crossing them again and again \[19\] -- and the suffix #emph[-aro];, which makes one whole out of many, as #emph[arbo] (tree) becomes #emph[arbaro] (forest) \[19\]. Together they make a braid: the history of a work, where lines part and come back together. Said plek-TA-ro; on the command line the short alias is `plk`.
+#emph[plektaro] is Esperanto: #emph[plekti];, to braid -- to join several strands by crossing them again and again \[20\] -- and the suffix #emph[-aro];, which makes one whole out of many, as #emph[arbo] (tree) becomes #emph[arbaro] (forest) \[20\]. Together they make a braid: the history of a work, where lines part and come back together. Said plek-TA-ro; on the command line the short alias is `plk`.
 
 == Sources
 <sources>
@@ -260,4 +271,7 @@ Web pages retrieved on 2026-12-30.
 \[18\] gittuf, #link("https://gittuf.dev");, and its design document,
 #link("https://github.com/gittuf/gittuf/blob/main/docs/design-document.md")
 
-\[19\] Reta Vortaro, articles #emph[plekt/i];, #link("https://www.reta-vortaro.de/revo/art/plekt.html");, and #emph[-ar];, #link("https://www.reta-vortaro.de/revo/art/ar.html")
+\[19\] Regulation (EU) 2016/679 (General Data Protection Regulation), Article 17.
+#link("https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng")
+
+\[20\] Reta Vortaro, articles #emph[plekt/i];, #link("https://www.reta-vortaro.de/revo/art/plekt.html");, and #emph[-ar];, #link("https://www.reta-vortaro.de/revo/art/ar.html")
