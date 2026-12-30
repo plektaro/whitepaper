@@ -186,9 +186,9 @@ everyone, and people have to be told before they write, not afterwards.
 
 ## 5. The vision
 
-You download a program on which your work depends. Before it starts for the first time, your computer checks: this is the
-state that was released, three people agreed to it, and the rules of the project ask for two. No company vouches for that.
-You can read it in the work itself.
+You download a program on which your work depends. Before it starts for the first time, your computer checks: it was
+built from the state that was released, three people agreed to that state, and the rules of the project ask for two.
+No company vouches for that. You can read it in the work itself.
 
 A small team wants to put something into operation on a Friday afternoon. The request appears on a colleague's phone, with
 exactly what will change. They read it, find a mistake, and say no. On Monday the corrected version goes live with two
@@ -197,6 +197,9 @@ signatures. This costs nothing extra, because caution should not be a premium fe
 A project moves. The old server is switched off, the new one starts, and nothing is missing: not the discussion of five years
 ago in which someone explained why it must not be done differently, not the approval of the first release. Moving house has
 become something one does in an afternoon.
+
+Whoever comes from another platform brings the old discussions along, too. They are marked as what they are: carried
+over, not signed. Trust cannot be added afterwards, but it can begin on any day.
 
 On a train without a connection, two people compare their work directly, laptop to laptop. Later it reaches the others,
 through whichever server happens to be there, and one that only passes it on does not need to be able to read it.
@@ -308,5 +311,7 @@ Web pages retrieved on 2026-12-30.
   not say it yet.
 - OPEN: that Tangled's issues and proposals are records signed by their authors rests on how its network works in
   general; its own documentation was not found to say it.
+- OPEN: how a finished program is tied to the state it was built from, for example by builds that anybody can repeat
+  with the same result; the RFCs do not say it yet.
 - OPEN: an independent review of the hybrid signatures, and who pays for it; the vision depends on it.
 - OPEN: trademark search and registration.

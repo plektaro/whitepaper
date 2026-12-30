@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "b24ec5e",
+  rev: "f8a1ceb",
 )
 
 #emph[This paper says why plektaro exists and what it wants to become. What it can do today is in the
@@ -185,9 +185,9 @@ everyone, and people have to be told before they write, not afterwards.
 
 == 5. The vision
 <5-the-vision>
-You download a program on which your work depends. Before it starts for the first time, your computer checks: this is the
-state that was released, three people agreed to it, and the rules of the project ask for two. No company vouches for that.
-You can read it in the work itself.
+You download a program on which your work depends. Before it starts for the first time, your computer checks: it was
+built from the state that was released, three people agreed to that state, and the rules of the project ask for two.
+No company vouches for that. You can read it in the work itself.
 
 A small team wants to put something into operation on a Friday afternoon. The request appears on a colleague\'s phone, with
 exactly what will change. They read it, find a mistake, and say no. On Monday the corrected version goes live with two
@@ -196,6 +196,9 @@ signatures. This costs nothing extra, because caution should not be a premium fe
 A project moves. The old server is switched off, the new one starts, and nothing is missing: not the discussion of five years
 ago in which someone explained why it must not be done differently, not the approval of the first release. Moving house has
 become something one does in an afternoon.
+
+Whoever comes from another platform brings the old discussions along, too. They are marked as what they are: carried
+over, not signed. Trust cannot be added afterwards, but it can begin on any day.
 
 On a train without a connection, two people compare their work directly, laptop to laptop. Later it reaches the others,
 through whichever server happens to be there, and one that only passes it on does not need to be able to read it.
