@@ -8,7 +8,7 @@
   date: none,
   status: "Draft",
   stand: "2026-12-30",
-  rev: "c1e5770",
+  rev: "8b1e708",
 )
 
 #emph[This paper says why plektaro exists and what it wants to become. What it can do today is in the
@@ -104,17 +104,19 @@ has the same construction as the large one. The agreements are in its database, 
 #strong[Fossil] took another way. It builds bug tracking, a wiki and a forum into the version control system itself, all
 in one small program \[17\]. It is a world of its own beside Git, where most projects are today.
 
-#strong[Radicle] does without a central server. Issues, discussions and reviews are signed and kept in Git itself, and copied
-from one participant to the next \[18\]. That is close to plektaro in spirit. Its subject is collaboration without a centre;
+#strong[Radicle] does without a central server. Issues, discussions and reviews are signed and kept in Git itself, and
+copied from one participant to the next \[18\]. A project can also lay down how many of its maintainers have to sign
+before its main line changes \[18\]. That is close to plektaro in spirit. Its subject is collaboration without a centre;
 an organisation that wants a server to #emph[refuse] what breaks its rules is looking for something else.
 
 #strong[Tangled] connects many servers with one identity. Its issues and proposals are records signed by their authors, and
 projects can live on one\'s own machine \[19\]. It shows how lively a network of forges can be.
 
-#strong[gittuf] is the closest relative. It keeps the rules and a signed log of all changes in the repository, so that the forge
-is no longer a single point of trust, and anybody can check whether the rules were kept \[20\]. plektaro takes several ideas
-from it. gittuf is made to be added to an existing forge and limits itself to rules for who may write \[20\]. Approvals
-for putting something into operation are outside it, and so is the place where people read, discuss and decide.
+#strong[gittuf] is the closest relative, and it has shown that the central idea works. It keeps the rules, a signed log of
+all changes and signed approvals in the repository. A rule can ask for several of them, anybody can check whether it
+was kept, and all of it moves along when the project does \[20\]. plektaro takes several ideas from it. gittuf is made
+to be added to an existing forge. The place where people read, discuss and decide is outside it, and we have found no
+approval for putting something into operation.
 
 Each of them holds a piece of the answer. What is missing is a place to work together that is as pleasant as the large
 platforms and whose agreements belong to the work and can be checked by everyone.
@@ -274,7 +276,7 @@ Web pages retrieved on 2026-12-30.
 
 \[17\] Fossil, documentation, start page. #link("https://fossil-scm.org/home/doc/trunk/www/index.wiki")
 
-\[18\] Radicle. #link("https://radicle.dev")
+\[18\] Radicle, #link("https://radicle.dev");, and its protocol guide, #link("https://radicle.dev/guides/protocol")
 
 \[19\] Tangled. #link("https://tangled.org")
 
